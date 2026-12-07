@@ -236,6 +236,8 @@ placeholders (`tools/psxdecomp/dmpsx.py`) and `bin/internal/binutils/as`; unknow
 through. The project flags are in `build/meson/tools/build/emit/cflags.txt`, so a one-off compile is
 `.venv/bin/python tools/cc.py $(cat <that file>) -O2 -c src/<path>.c -o work/<image>/<ADDR>/out.o`.
 A source under `src/` also gets `-I<its folder>` and `-DASM_DIR`; `PSX_GCC=<path>` picks a compiler.
+`BOF3_ASPSX=<path>` uses aspsx-c (sozud/aspsx-c) in place of maspsx and GNU as; the images are the
+same, and the objects carry DWARF line and function information.
 Only `check` accepts. Objects are cached in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` turns it off; `tools/cc.py --help`).
 
 ## Inline functions and byte identity
